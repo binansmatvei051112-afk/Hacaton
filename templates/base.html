@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}HackDoc — Конструктор{% endblock %}</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', path='/css/style.css') }}">
+
+    {% block head %}{% endblock %}
+</head>
+
+<body>
+
+    <header class="glass-nav">
+        <div class="nav-container">
+            <a href="/" class="logo-box">
+                <div class="logo-icon">H</div>
+                <span class="text-xl font-bold tracking-tight">
+                    Hack<span class="text-blue-600">Doc</span>
+                </span>
+            </a>
+
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium">
+                <a href="/" class="text-slate-600 hover:text-blue-600 transition-colors">Мои программы</a>
+                <a href="/editor" class="btn-primary">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path>
+                    </svg>
+                    Создать новую
+                </a>
+
+                <div class="flex items-center space-x-4 border-l pl-8 border-slate-200">
+                    <span class="text-slate-500 font-normal">
+                        {% if user %}{{ user.username }}{% else %}Учитель{% endif %}
+                    </span>
+                    <a href="/logout" class="text-slate-400 hover:text-red-500 transition-colors">Выход</a>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <main class="flex-grow container mx-auto px-6 py-10">
+        {% block content %}{% endblock %}
+    </main>
+
+    <footer class="footer">
+        <div class="container mx-auto px-6">
+            <p>&copy; 2026 HackDoc. Профессиональная автоматизация учебных документов.</p>
+        </div>
+    </footer>
+
+    {% block scripts %}{% endblock %}
+</body>
+
+</html>

@@ -1,0 +1,1403 @@
+{% extends "base.html" %}
+
+{% block title %}Конструктор программы — HackDoc{% endblock %}
+
+{% block head %}
+<style>
+    .step-content {
+        display: none;
+    }
+
+    .step-content.active {
+        display: block;
+    }
+
+    input[type="number"]::-webkit-inner-spin-button,
+    input[type="number"]::-webkit-outer-spin-button {
+        -webkit-appearance: none;
+        margin: 0;
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="max-w-5xl mx-auto">
+    <div class="mb-8 border-b border-slate-200">
+        <nav class="flex space-x-4 overflow-x-auto pb-3 text-sm font-medium text-slate-500 whitespace-nowrap"
+            id="steps-nav">
+            <button type="button"
+                class="step-tab border-b-2 border-blue-600 text-blue-600 font-semibold px-1 pb-3 transition-colors"
+                data-step="1">1. Титульный лист</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="2">2. Характеристика и цели</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="3">3. Результаты (ФГОС)</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="4">4. Учебно-тематический план</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="5">5. Условия и Оборудование</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="6">6. Аттестация и Контроль</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="7">7. Календарный график</button>
+            <button type="button" class="step-tab border-b-2 border-transparent px-1 pb-3 transition-colors"
+                data-step="8">8. Таблица содержания программы</button>
+        </nav>
+    </div>
+
+    <form id="program-form" class="space-y-8 bg-white p-8 rounded-2xl shadow-sm border border-slate-100" novalidate>
+
+        <div class="step-content active" id="step-1">
+            <h3 class="text-xl font-bold text-slate-900 mb-6">1. Данные Титульного Листа и Утверждения</h3>
+
+            <div class="bg-slate-50 p-5 rounded-xl border border-slate-200 mb-6 space-y-4">
+                <h4 class="text-sm font-bold text-slate-800 uppercase tracking-wider">Блок согласования и утверждения
+                </h4>
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <div class="form-group">
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="protocol_number">№ Протокола
+                            педсовета</label>
+                        <input type="text" id="protocol_number" name="protocol_number"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600"
+                            placeholder="Например: 12">
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="protocol_date">Дата
+                            протокола</label>
+                        <input type="text" id="protocol_date" name="protocol_date"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600"
+                            placeholder="Например: 24.08.2026 г.">
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="director_name">ФИО
+                            Директора</label>
+                        <input type="text" id="director_name" name="director_name"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600"
+                            value="А.А Шестаков" placeholder="А.А Шестаков">
+                    </div>
+                    <div class="form-group md:col-span-3">
+                        <label class="block text-xs font-medium text-slate-600 mb-1" for="order_text">Приказа об
+                            утверждении </label>
+                        <input type="text" id="order_text" name="order_text"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none focus:border-blue-600"
+                            placeholder="Например: № ДО-у/419/2024 от «9» сентября">
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="form-group md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="title">Название программы
+                        *</label>
+                    <input type="text" id="title" name="title"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Например: Хакатон по разработке веб-приложений">
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="direction">Направленность
+                        программы</label>
+                    <select id="direction" name="direction"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none">
+                        <option value="техническая">Техническая</option>
+                        <option value="естественнонаучная">Естественнонаучная</option>
+                        <option value="физкультурно-спортивная">Физкультурно-спортивная</option>
+                        <option value="художественная">Художественная</option>
+                        <option value="социально-педагогическая">Социально-педагогическая</option>
+                        <option value="туристско-краеведческая">Туристско-краеведческая</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="age_category">Категория учащихся
+                        (возраст) *</label>
+                    <select name="age_category" id="age_category" class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none">
+                        <option value="7-10 лет">7-10 лет</option>
+                        <option value="11-14 лет">11-14 лет</option>
+                        <option value="15-17 лет">15-17 лет</option>
+                        <option value="10-17 лет">10-17 лет</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="total_hours">Объем программы
+                        (часов) *</label>
+                    <input type="number" id="total_hours" name="total_hours"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none num-input"
+                        value="46" min="1">
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="study_form">Форма обучения</label>
+                    <select id="study_form" name="study_form"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none">
+                        <option value="очная">Очная</option>
+                        <option value="очно-заочная">Очно-заочная</option>
+                        <option value="заочная">Заочная</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="academic_year">Учебный год</label>
+                    <input type="text" id="academic_year" name="academic_year"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        value="2026">
+                </div>
+                <div class="form-group md:col-span-2">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="developers">Разработчики программы
+                        *</label>
+                    <input type="text" id="developers" name="developers"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="ФИО, должность, место работы">
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content" id="step-2">
+            <h3 class="text-xl font-bold text-slate-900 mb-6">2. Общая характеристика программы</h3>
+            <div class="space-y-4">
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="relevance">Актуальность программы
+                        *</label>
+                    <textarea id="relevance" name="relevance" rows="4"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Опишите научно-техническую или социальную актуальность..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="target_audience">Адресат программы
+                        *</label>
+                    <textarea id="target_audience" name="target_audience" rows="2"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Для кого предназначена программа, психологические и возрастные особенности учащихся..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="goal">Цель программы *</label>
+                    <textarea id="goal" name="goal" rows="2"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Сформулируйте конечный планируемый результат программы..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="organization_features">Особенности
+                        организации образовательной деятельности</label>
+                    <textarea id="organization_features" name="organization_features" rows="2"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Специфика проведения интенсивных смен, хакатонов, сетевого взаимодействия..."></textarea>
+                </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="study_mode">Режим занятий
+                        *</label>
+                    <input type="text" id="study_mode" name="study_mode"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Например: Интенсивный курс, 6 академических часов в день с перерывами">
+                </div>
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">Виды учебных занятий и учебных работ *</label>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                            
+                            <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-slate-100/50 rounded-lg transition-colors">
+                                <input type="checkbox" name="learning_activities[]" value="Лекции" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked>
+                                <span>Лекции</span>
+                            </label>
+
+                            <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-slate-100/50 rounded-lg transition-colors">
+                                <input type="checkbox" name="learning_activities[]" value="Практические занятия" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked>
+                                <span>Практические занятия</span>
+                            </label>
+
+                            <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-slate-100/50 rounded-lg transition-colors">
+                                <input type="checkbox" name="learning_activities[]" value="Лабораторные практикумы" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500">
+                                <span>Лабораторные практикумы</span>
+                            </label>
+
+                            <label class="flex items-center gap-2 cursor-pointer p-1.5 hover:bg-slate-100/50 rounded-lg transition-colors">
+                                <input type="checkbox" name="learning_activities[]" value="Командная разработка проектов" class="rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked>
+                                <span>Командная разработка проектов</span>
+                            </label>
+
+                        </div>
+                    </div>
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Задачи программы *</label>
+                    <div id="tasks-container" class="space-y-3 mb-3"></div>
+                    <button type="button"
+                        onclick="addDynamicRow('tasks-container', 'tasks[]', 'Введите задачу (обучающую, развивающую или воспитательную)')"
+                        class="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1">
+                        ➕ Добавить задачу
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content" id="step-3">
+            <h3 class="text-xl font-bold text-slate-900 mb-6">3. Планируемые результаты освоения (ФГОС)</h3>
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">В результате работы учащиеся должны
+                            ЗНАТЬ:</label>
+                        <div id="knowledge-container" class="space-y-3 mb-3"></div>
+                        <button type="button"
+                            onclick="addDynamicRow('knowledge-container', 'knowledge_results[]', 'Что должен знать (термины, стандарты, технологии)')"
+                            class="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1">
+                            ➕ Добавить пункт "Знать"
+                        </button>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-slate-700 mb-2">В результате работы учащиеся должны
+                            УМЕТЬ:</label>
+                        <div id="skills-container" class="space-y-3 mb-3"></div>
+                        <button type="button"
+                            onclick="addDynamicRow('skills-container', 'skill_results[]', 'Что должен уметь (писать код, проектировать, настраивать)')"
+                            class="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1">
+                            ➕ Добавить пункт "Уметь"
+                        </button>
+                    </div>
+                </div>
+
+                <hr class="border-slate-100">
+
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Предметные результаты *</label>
+                    <div id="subject-container" class="space-y-3 mb-3"></div>
+                    <button type="button"
+                        onclick="addDynamicRow('subject-container', 'results_subject[]', 'Специфические профессиональные/профильные результаты')"
+                        class="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1">
+                        ➕ Добавить предметный результат
+                    </button>
+                </div>
+
+                <div class="form-group bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-sm font-bold text-slate-800 mb-3">Метапредметные результаты (по
+                        ФГОС)</label>
+                    <div id="meta-checkboxes" class="space-y-2 mb-4 text-sm text-slate-700">
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox"
+                                name="results_meta[]" value="Умение самостоятельно определять цели" class="mt-1">
+                            <span>Умение самостоятельно определять цели и планировать пути их достижения (ФГОС
+                                ООО)</span></label>
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox"
+                                name="results_meta[]" value="Навыки продуктивного общения" class="mt-1"> <span>Навыки
+                                продуктивного общения и сотрудничества в команде</span></label>
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox"
+                                name="results_meta[]"
+                                value="Умение соотносить свои действия с планируемыми результатами" class="mt-1">
+                            <span>Умение соотносить свои действия с планируемыми результатами, осуществлять контроль
+                                своей деятельности</span></label>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-meta"
+                            class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Свой метапредметный результат...">
+                        <button type="button"
+                            onclick="addCustomCheckbox('meta-checkboxes', 'custom-meta', 'results_meta[]')"
+                            class="bg-slate-200 hover:bg-slate-300 px-4 py-2 rounded-lg text-sm font-medium transition-colors">Добавить</button>
+                    </div>
+                </div>
+
+                <div class="form-group bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <label class="block text-sm font-bold text-slate-800 mb-3">Личностные результаты (по ФГОС)</label>
+                    <div id="personal-checkboxes" class="space-y-2 mb-4 text-sm text-slate-700">
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox"
+                                name="results_personal[]" value="Готовность к самообразованию" class="mt-1">
+                            <span>Готовность к самообразованию и личностному самоопределению на протяжении жизни (ФГОС
+                                СОО)</span></label>
+                        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox"
+                                name="results_personal[]" value="Формирование целостного мировоззрения" class="mt-1">
+                            <span>Формирование целостного мировоззрения, соответствующего современному уровню развития
+                                науки и практики</span></label>
+                    </div>
+                    <div class="flex gap-2">
+                        <input type="text" id="custom-personal"
+                            class="flex-1 border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Свой личностный результат...">
+                        <button type="button"
+                            onclick="addCustomCheckbox('personal-checkboxes', 'custom-personal', 'results_personal[]')"
+                            class="bg-slate-200 hover:bg-slate-300 px-4 py-2 rounded-lg text-sm font-medium transition-colors">Добавить</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content" id="step-4">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">4. Учебно-тематический план и содержание разделов</h3>
+                    <p class="text-xs text-slate-500 mt-1">Добавьте разделы и темы. Для каждой темы укажите краткое
+                        содержание, которое попадет в детальную таблицу содержания программы.</p>
+                </div>
+                <button type="button" onclick="addThemeRow()"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors font-semibold text-sm">
+                    + Добавить строку
+                </button>
+            </div>
+
+            <div class="overflow-x-auto border border-slate-200 rounded-xl mb-6">
+                <table class="w-full text-left border-collapse text-sm" id="themes_table">
+                    <thead>
+                        <tr class="bg-slate-50 border-b border-slate-200 text-slate-700 font-semibold">
+                            <th class="py-3 px-3 w-28">Тип</th>
+                            <th class="py-3 px-2 w-16 text-center">№</th>
+                            <th class="py-3 px-3">Наименование и краткое содержание темы / раздела</th>
+                            <th class="py-3 px-2 w-20 text-center">Теория</th>
+                            <th class="py-3 px-2 w-20 text-center">Практ.</th>
+                            <th class="py-3 px-3 w-32">Форма аттестации</th>
+                            <th class="py-3 px-2 w-12 text-center"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="themes-body" class="divide-y divide-slate-100"></tbody>
+                </table>
+            </div>
+
+            <div
+                class="bg-slate-50 rounded-xl p-4 flex flex-wrap gap-6 justify-end text-sm font-semibold text-slate-700 border border-slate-100">
+                <div>Теория: <span id="total-theory" class="text-blue-600">0</span> ч.</div>
+                <div>Практика: <span id="total-practice" class="text-blue-600">0</span> ч.</div>
+                <div class="border-l pl-6 border-slate-300">Итого: <span id="total-sum" class="text-red-600">0</span> /
+                    <span id="target-hours" class="text-slate-900">46</span> ч.
+                </div>
+            </div>
+            <p id="hours-warning" class="text-red-500 text-xs text-right mt-2">⚠️ Внимание! Часы не совпадают с объемом
+                программы на Титульном листе!</p>
+        </div>
+
+        <div class="step-content" id="step-5">
+            <h3 class="text-xl font-bold text-slate-900 mb-6">5. Организационно-педагогические условия и материальная
+                база</h3>
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-slate-700 mb-1"
+                            for="material_conditions">Материально-техническое обеспечение кабинета *</label>
+                        <textarea id="material_conditions" name="material_conditions" rows="3"
+                            class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                            placeholder="Описание учебного класса, вентиляции, освещения в соответствии с СанПиН..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-sm font-medium text-slate-700 mb-1" for="staff_requirements">Кадровое
+                            обеспечение программы</label>
+                        <textarea id="staff_requirements" name="staff_requirements" rows="3"
+                            class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                            placeholder="Требования к квалификации педагога, профильное образование, опыт работы..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Оборудование учебного кабинета и
+                        рабочих мест рабочих мест:</label>
+                    <div id="classroom-equipment-container" class="space-y-3 mb-3"></div>
+                    <button type="button"
+                        onclick="addDynamicRow('classroom-equipment-container', 'classroom_equipment[]', 'Название оборудования, технических средств')"
+                        class="text-blue-600 hover:text-blue-700 font-medium text-sm flex items-center gap-1">
+                        ➕ Добавить оборудование кабинета
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 bg-slate-50 p-4 rounded-xl border border-slate-100">
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1"
+                            for="education_process_conditions">Организация образовательного процесса (Условия)</label>
+                        <textarea id="education_process_conditions" name="education_process_conditions" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Психолого-педагогическая поддержка учащихся..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1"
+                            for="education_process_activities">Организация образовательного процесса
+                            (Деятельность)</label>
+                        <textarea id="education_process_activities" name="education_process_activities" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Внеучебная, проектная активность на смене..."></textarea>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="inform_conditions">Информационное
+                        и методическое обеспечение (литература, интернет-ресурсы)</label>
+                    <textarea id="inform_conditions" name="inform_conditions" rows="3"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        placeholder="Список рекомендуемых изданий, нормативных актов, сайтов и официальных документаций..."></textarea>
+                </div>
+
+                <div class="bg-blue-50/50 p-6 rounded-2xl border border-blue-100/60 space-y-4">
+                    <h4 class="text-base font-bold text-slate-900">📦 Приложение 1. Базовое оборудование
+                        Образовательного центра «Персей»</h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2 uppercase">Специализированная
+                                мебель</label>
+                            <div id="furniture-container" class="space-y-2 mb-2"></div>
+                            <button type="button"
+                                onclick="addDynamicRow('furniture-container', 'furniture_items[]', 'Мебельная единица (например: Стол ученический регулируемый)')"
+                                class="text-blue-700 hover:text-blue-800 font-semibold text-xs flex items-center gap-1">
+                                ➕ Добавить мебель
+                            </button>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-2 uppercase">Техническое
+                                оборудование центра</label>
+                            <div id="equipment-container" class="space-y-2 mb-2"></div>
+                            <button type="button"
+                                onclick="addDynamicRow('equipment-container', 'equipment_items[]', 'Техническое средство (например: Интерактивный комплекс)')"
+                                class="text-blue-700 hover:text-blue-800 font-semibold text-xs flex items-center gap-1">
+                                ➕ Добавить тех. оборудование
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content" id="step-6">
+            <h3 class="text-xl font-bold text-slate-900 mb-6">6. Формы промежуточной, итоговой аттестации и критерии
+                оценки</h3>
+
+            <div class="space-y-6">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" for="intermediate_assessment">Формы
+                            промежуточной аттестации</label>
+                        <input type="text" id="intermediate_assessment" name="intermediate_assessment"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Например: Защита практических работ по модулям">
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" for="final_assessment">Форма итоговой
+                            аттестации</label>
+                        <input type="text" id="final_assessment" name="final_assessment"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Например: Защита командного проекта">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Применяемые формы контроля *</label>
+                    <div
+                        class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-slate-700 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="control_forms[]" value="Входной контроль"> Входной контроль
+                            (тестирование/беседа)</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="control_forms[]" value="Текущий контроль" checked> Текущий контроль (защита
+                            практических работ)</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="control_forms[]" value="Промежуточная аттестация"> Промежуточная аттестация по
+                            этапам</label>
+                        <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox"
+                                name="control_forms[]" value="Итоговая аттестация" checked> Итоговая аттестация
+                            (презентация проекта)</label>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" for="control_general_rules">Общие
+                            правила контроля результатов</label>
+                        <textarea id="control_general_rules" name="control_general_rules" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Как фиксируются текущие результаты учеников..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" for="final_assessment_rules">Правила
+                            проведения итоговой аттестации</label>
+                        <textarea id="final_assessment_rules" name="final_assessment_rules" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Условия допуска к итоговому зачету..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" for="final_control_form">Форма
+                            итогового контроля</label>
+                        <textarea id="final_control_form" name="final_control_form" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Специфика (например: публичное выступление перед экспертной комиссией)..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1"
+                            for="final_assessment_procedure">Порядок проведения итоговой аттестации</label>
+                        <textarea id="final_assessment_procedure" name="final_assessment_procedure" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Регламент времени (доклад, сессия вопросов-ответов)..."></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200">
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-800 mb-1" for="passed_description">Критерии
+                            выставления оценки «Зачёт» *</label>
+                        <textarea id="passed_description" name="passed_description" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Полностью выполненный проект, обоснованные ответы..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-800 mb-1" for="failed_description">Критерии
+                            выставления оценки «Не зачёт» *</label>
+                        <textarea id="failed_description" name="failed_description" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Проект не представлен или имеет критические ошибки..."></textarea>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1"
+                            for="presentation_requirements">Требования к оформлению презентации проекта</label>
+                        <textarea id="presentation_requirements" name="presentation_requirements" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Формат — *.pdf. Объем — не более 12–15 слайдов.">
+                        </textarea>
+                    </div>
+                    <div class="form-group">
+                        <label class="block text-xs font-bold text-slate-700 mb-1" for="project_description">Общее
+                            описание критериев для проектов</label>
+                        <textarea id="project_description" name="project_description" rows="2"
+                            class="w-full border border-slate-300 rounded-lg px-3 py-2 text-sm outline-none"
+                            placeholder="Техническая сложность, командный вклад..."></textarea>
+                    </div>
+                </div>
+
+                <div class="border border-slate-200 rounded-xl overflow-hidden">
+                    <div class="bg-slate-100 px-4 py-3 border-b border-slate-200 flex justify-between items-center">
+                        <span class="text-sm font-bold text-slate-800">📊 Таблица детальных критериев оценки
+                            проектов</span>
+                        <button type="button" onclick="addCriterionRow()"
+                            class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-2.5 py-1.5 rounded-lg transition-colors">
+                            + Добавить критерий
+                        </button>
+                    </div>
+                    <table class="w-full text-left border-collapse text-sm" id="criteria_table">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 font-semibold text-xs">
+                                <th class="py-2 px-3 w-16 text-center">№</th>
+                                <th class="py-2 px-3 w-64">Критерий</th>
+                                <th class="py-2 px-3">Детальное описание критерия</th>
+                                <th class="py-2 px-2 w-12 text-center"></th>
+                            </tr>
+                        </thead>
+                        <tbody id="criteria-body" class="divide-y divide-slate-100"></tbody>
+                    </table>
+                </div>
+
+                <div class="form-group max-w-xs">
+                    <label class="block text-sm font-medium text-slate-700 mb-1" for="pass_score">Проходной балл для
+                        «Зачтено»</label>
+                    <input type="number" id="pass_score" name="pass_score"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                        value="10">
+                </div>
+            </div>
+        </div>
+
+        <div class="step-content" id="step-7">
+            <h3 class="text-xl font-bold text-slate-900 mb-6">7. Учебно-календарный график смены</h3>
+
+            <div class="form-group mb-6">
+                <label class="block text-sm font-medium text-slate-700 mb-1" for="calendar_note">Примечание к
+                    календарному графику</label>
+                <input type="text" id="calendar_note" name="calendar_note"
+                    class="w-full border border-slate-300 rounded-xl px-4 py-2.5 focus:border-blue-600 outline-none"
+                    placeholder="Например: Календарный график составлен с учетом интенсивного обучения в течение смены.">
+            </div>
+
+            <div class="bg-blue-50 p-5 rounded-xl border border-blue-100 mb-6 text-sm text-blue-800">
+                Распределите суммарные часы тем (Шаг 4) по дням интенсивной образовательной смены. Итоговая сумма по
+                всем ячейкам должна полностью совпасть с суммой часов из учебно-тематического плана.
+            </div>
+
+            <div class="flex items-end gap-4 mb-6">
+                <div class="w-48">
+                    <label class="block text-sm font-medium text-slate-700 mb-2">Количество дней смены</label>
+                    <input type="number" id="total_days"
+                        class="w-full border border-slate-300 rounded-xl px-4 py-2.5 outline-none num-input" value="8"
+                        min="1" max="31">
+                </div>
+                <button type="button" onclick="buildMatrix()"
+                    class="px-6 py-2.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold rounded-xl transition-colors">
+                    Построить матрицу
+                </button>
+            </div>
+
+            <div id="calendar-grid" class="overflow-x-auto rounded-xl border border-slate-200 bg-white hidden">
+                <table class="w-full text-sm text-center border-collapse">
+                    <thead id="matrix-head" class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200">
+                    </thead>
+                    <tbody id="matrix-body" class="divide-y divide-slate-200"></tbody>
+                </table>
+            </div>
+
+            <div id="matrix-totals" class="mt-4 text-right text-sm font-bold hidden">
+                Всего распределено в матрице: <span id="matrix-sum" class="text-red-600">0</span> / <span
+                    id="matrix-target" class="text-slate-900">0</span> ч.
+            </div>
+        </div>
+        <div class="step-content" id="step-8">
+            <div class="flex justify-between items-center mb-6">
+                <div>
+                    <h3 class="text-xl font-bold text-slate-900">8. Таблица содержания программы</h3>
+                    <p class="text-xs text-slate-500 mt-1">Детальное описание разделов, тем и конкретных занятий (теория/практика).</p>
+                </div>
+                <button type="button" onclick="addStep8Row()"
+                    class="px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-xl transition-colors font-semibold text-sm shadow-sm flex items-center gap-2">
+                    ➕ Добавить строку
+                </button>
+            </div>
+
+            <div class="overflow-hidden border border-slate-200 rounded-xl mb-6 shadow-sm bg-white">
+                <table class="w-full text-left border-collapse text-sm">
+                    <thead>
+                        <tr class="bg-slate-50 text-slate-800 font-semibold border-b border-slate-200">
+                            <th class="py-3 px-4 border-r border-slate-200">Наименование, содержание раздела, дисциплины (практические, теоретические занятия)</th>
+                            <th class="py-3 px-4 w-32 text-center border-r border-slate-200">Всего часов</th>
+                            <th class="py-3 px-2 w-12 text-center"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="step8-tbody" class="divide-y divide-slate-200">
+                        </tbody>
+                </table>
+            </div>
+
+            <div class="bg-slate-50 rounded-xl p-4 flex justify-end text-sm font-semibold text-slate-700 border border-slate-100">
+                <div>Итого по содержанию: <span id="step8-total" class="text-blue-600">0</span> ч.</div>
+            </div>
+        </div>
+
+        <div class="flex justify-between items-center pt-6 border-t border-slate-100 mt-8">
+            <button type="button" id="btn-prev"
+                class="px-5 py-2.5 border border-slate-200 text-slate-600 font-medium rounded-xl hover:bg-slate-50 transition-colors hidden">←
+                Назад</button>
+            <div class="flex items-center gap-3 ml-auto">
+                <button type="button" id="btn-next"
+                    class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold rounded-xl transition-colors">Далее
+                    →</button>
+                <button type="submit" id="btn-submit-program"
+                    class="px-6 py-2.5 bg-green-600 hover:bg-green-700 text-white font-bold rounded-xl shadow-md transition-all hidden">Сгенерировать
+                    программу (.docx)</button>
+            </div>
+        </div>
+
+    </form>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+   // ==========================================
+// ЛОГИКА ВКЛАДОК (Шаги 1-8)
+// ==========================================
+let currentStep = 1;
+const totalSteps = 8; // Изменено с 7 на 8, так как появился Шаг 8
+
+function showStep(step) {
+    document.querySelectorAll('.step-content').forEach(el => el.classList.remove('active'));
+    document.querySelectorAll('.step-tab').forEach(el => {
+        el.classList.remove('border-blue-600', 'text-blue-600', 'font-semibold');
+        el.classList.add('border-transparent');
+    });
+
+    const currentStepEl = document.getElementById(`step-${step}`);
+    if (currentStepEl) currentStepEl.classList.add('active');
+    
+    const activeTab = document.querySelector(`.step-tab[data-step="${step}"]`);
+    if (activeTab) {
+        activeTab.classList.remove('border-transparent');
+        activeTab.classList.add('border-blue-600', 'text-blue-600', 'font-semibold');
+    }
+
+    document.getElementById('btn-prev').classList.toggle('hidden', step === 1);
+
+    if (step === totalSteps) {
+        document.getElementById('btn-next').classList.add('hidden');
+        document.getElementById('btn-submit-program').classList.remove('hidden');
+    } else {
+        document.getElementById('btn-next').classList.remove('hidden');
+        document.getElementById('btn-submit-program').classList.add('hidden');
+    }
+}
+
+document.querySelectorAll('.step-tab').forEach(tab => {
+    tab.addEventListener('click', (e) => {
+        currentStep = parseInt(e.target.dataset.step);
+        showStep(currentStep);
+    });
+});
+
+document.getElementById('btn-next').addEventListener('click', () => { if (currentStep < totalSteps) showStep(++currentStep); });
+document.getElementById('btn-prev').addEventListener('click', () => { if (currentStep > 1) showStep(--currentStep); });
+
+// ==========================================
+// 1. ДИНАМИЧЕСКИЕ СПИСКИ И ЧЕКБОКСЫ (Шаги 1-3, 5)
+// ==========================================
+function addDynamicRow(containerId, inputName, placeholder) {
+    const container = document.getElementById(containerId);
+    if (!container) return;
+    const row = document.createElement('div');
+    row.className = 'flex gap-2 items-center';
+    row.innerHTML = `
+        <input type="text" name="${inputName}" class="flex-1 border border-slate-300 rounded-xl px-4 py-2 text-sm outline-none focus:border-blue-600" placeholder="${placeholder}">
+        <button type="button" onclick="this.parentElement.remove()" class="text-red-400 hover:text-red-600 px-2 text-lg" title="Удалить">×</button>
+    `;
+    container.appendChild(row);
+}
+
+function addCustomCheckbox(containerId, inputId, checkboxName) {
+    const input = document.getElementById(inputId);
+    if (!input) return;
+    const text = input.value.trim();
+    if (!text) return;
+
+    const container = document.getElementById(containerId);
+    const label = document.createElement('label');
+    label.className = 'flex items-start gap-2 cursor-pointer';
+    label.innerHTML = `<input type="checkbox" name="${checkboxName}" value="${text}" class="mt-1" checked> <span>${text}</span>`;
+
+    container.appendChild(label);
+    input.value = '';
+}
+
+// Инициализация строк при первой загрузке страницы
+document.addEventListener('DOMContentLoaded', () => {
+    addDynamicRow('tasks-container', 'tasks[]', 'Введите задачу...');
+    addDynamicRow('subject-container', 'results_subject[]', 'Введите предметный результат...');
+    addDynamicRow('knowledge-container', 'knowledge_results[]', 'Например: Базовый синтаксис языка разметки HTML и каскадных таблиц стилей CSS');
+    addDynamicRow('skills-container', 'skill_results[]', 'Например: Проектировать клиент-серверную архитектуру приложений');
+    addDynamicRow('classroom-equipment-container', 'classroom_equipment[]', 'Интерактивная панель, рабочие места обучающихся на базе современных ПК');
+    addDynamicRow('furniture-container', 'furniture_items[]', 'Стол ученический двухместный, стул регулируемый');
+    addDynamicRow('equipment-container', 'equipment_items[]', 'МФУ лазерное, маркерная доска магнитно-акустическая');
+    
+    // Первичные дефолтные строки для таблиц
+    addThemeRow();
+    addCriterionRow();
+    // Мы убрали addStep8Row(), потому что 8 шаг теперь строится динамически!
+    
+    showStep(currentStep);
+});
+
+// ==========================================
+// 2. УДОБНЫЙ ВВОД ЧИСЕЛ (Сброс нулей)
+// ==========================================
+document.addEventListener('focusin', (e) => {
+    if (e.target.classList.contains('num-input') || e.target.type === 'number') {
+        if (e.target.value === '0') e.target.value = '';
+    }
+});
+document.addEventListener('focusout', (e) => {
+    if (e.target.classList.contains('num-input') || e.target.type === 'number') {
+        if (e.target.value === '') e.target.value = '0';
+    }
+});
+
+// ==========================================
+// 3. АВТОНУМЕРАЦИЯ И ТЕМАТИЧЕСКИЙ ПЛАН (Шаг 4)
+// ==========================================
+function addThemeRow() {
+    const tbody = document.getElementById('themes-body');
+    if (!tbody) return;
+    const tr = document.createElement('tr');
+
+    // Добавлены атрибуты name для выгрузки на бэкенд
+    tr.innerHTML = `
+        <td class="py-2 px-2">
+            <select name="theme_type[]" class="w-full border border-slate-300 rounded-lg text-xs p-1 outline-none row-type" onchange="recalculateThemes()">
+                <option value="theme">Тема</option>
+                <option value="section">Раздел</option>
+            </select>
+        </td>
+        <td class="py-2 px-1 text-center font-medium text-slate-500 text-xs row-number"></td>
+        <td class="py-2 px-2">
+            <input type="text" name="theme_name[]" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs outline-none theme-name" placeholder="Название темы / раздела...">
+        </td>
+        <td class="py-2 px-1"><input type="number" name="theme_theory_hours[]" class="w-full border border-slate-300 rounded-lg px-1 py-1 text-center text-xs outline-none num-input theory-input" value="0" oninput="calculateHours()"></td>
+        <td class="py-2 px-1"><input type="number" name="theme_practice_hours[]" class="w-full border border-slate-300 rounded-lg px-1 py-1 text-center text-xs outline-none num-input practice-input" value="0" oninput="calculateHours()"></td>
+        <td class="py-2 px-2"><input type="text" name="theme_assessment[]" class="w-full border border-slate-300 rounded-lg px-2 py-1 text-xs outline-none theme-assessment" placeholder="Форма контроля..."></td>
+        <td class="py-2 px-1 text-center"><button type="button" onclick="this.closest('tr').remove(); recalculateThemes();" class="text-slate-400 hover:text-red-500 text-xs">🗑️</button></td>
+    `;
+    tbody.appendChild(tr);
+    recalculateThemes();
+}
+
+function recalculateThemes() {
+    let sectionCounter = 0;
+    let themeCounter = 0;
+
+    document.querySelectorAll('#themes-body tr').forEach(row => {
+        const type = row.querySelector('.row-type').value;
+        const numCell = row.querySelector('.row-number');
+        const theoryInput = row.querySelector('.theory-input');
+        const practiceInput = row.querySelector('.practice-input');
+        const assessmentInput = row.querySelector('.theme-assessment');
+
+        if (type === 'section') {
+            sectionCounter++;
+            themeCounter = 0;
+            numCell.textContent = sectionCounter;
+            row.className = 'bg-blue-50/40 border-l-4 border-blue-500';
+            theoryInput.style.visibility = 'hidden'; theoryInput.value = '0';
+            practiceInput.style.visibility = 'hidden'; practiceInput.value = '0';
+            assessmentInput.style.visibility = 'hidden'; assessmentInput.value = '';
+        } else {
+            themeCounter++;
+            numCell.textContent = sectionCounter > 0 ? `${sectionCounter}.${themeCounter}` : themeCounter;
+            row.className = '';
+            theoryInput.style.visibility = 'visible';
+            practiceInput.style.visibility = 'visible';
+            assessmentInput.style.visibility = 'visible';
+        }
+    });
+    calculateHours();
+}
+
+document.getElementById('total_hours')?.addEventListener('input', calculateHours);
+
+function calculateHours() {
+    let theory = 0, practice = 0;
+
+    document.querySelectorAll('#themes-body tr').forEach(row => {
+        if (row.querySelector('.row-type').value === 'theme') {
+            theory += parseInt(row.querySelector('.theory-input').value) || 0;
+            practice += parseInt(row.querySelector('.practice-input').value) || 0;
+        }
+    });
+
+    const sum = theory + practice;
+    const totalHoursInput = document.getElementById('total_hours');
+    const target = totalHoursInput ? (parseInt(totalHoursInput.value) || 0) : 0;
+
+    const totalTheoryEl = document.getElementById('total-theory');
+    const totalPracticeEl = document.getElementById('total-practice');
+    const totalSumEl = document.getElementById('total-sum');
+    const targetHoursEl = document.getElementById('target-hours');
+    const warningEl = document.getElementById('hours-warning');
+
+    if (totalTheoryEl) totalTheoryEl.textContent = theory;
+    if (totalPracticeEl) totalPracticeEl.textContent = practice;
+    if (totalSumEl) totalSumEl.textContent = sum;
+    if (targetHoursEl) targetHoursEl.textContent = target;
+
+    if (totalSumEl && warningEl) {
+        if (sum === target) {
+            totalSumEl.className = 'text-green-600';
+            warningEl.classList.add('hidden');
+        } else {
+            totalSumEl.className = 'text-red-600';
+            warningEl.classList.remove('hidden');
+        }
+    }
+
+    // При любом изменении в Шаге 4, перестраиваем Шаг 8
+    buildStep8Table(); 
+}
+
+// ==========================================
+// 4. ДИНАМИЧЕСКИЕ КРИТЕРИИ ОЦЕНКИ (Шаг 6)
+// ==========================================
+function addCriterionRow() {
+    const tbody = document.getElementById('criteria-body');
+    if (!tbody) return;
+    const tr = document.createElement('tr');
+    tr.className = "hover:bg-slate-50/50 transition-colors";
+    
+    // Добавлены атрибуты name="criterion_title[]" и name="criterion_desc[]"
+    tr.innerHTML = `
+        <td class="py-3 px-3 text-center font-medium text-slate-500 text-xs criterion-number"></td>
+        <td class="py-2 px-3">
+            <input type="text" name="criterion_title[]" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-blue-500 criterion-name" placeholder="Например: Оригинальность идеи">
+        </td>
+        <td class="py-2 px-3">
+            <input type="text" name="criterion_desc[]" class="w-full border border-slate-300 rounded-lg px-3 py-1.5 text-sm outline-none focus:border-blue-500 criterion-desc" placeholder="Описание градации начисления баллов...">
+        </td>
+        <td class="py-2 px-2 text-center">
+            <button type="button" onclick="this.closest('tr').remove(); recalculateCriteria();" class="text-slate-400 hover:text-red-500 transition-colors text-xs">🗑️</button>
+        </td>
+    `;
+    tbody.appendChild(tr);
+    recalculateCriteria();
+}
+
+function recalculateCriteria() {
+    let count = 0;
+    document.querySelectorAll('#criteria-body tr').forEach(row => {
+        count++;
+        const numCell = row.querySelector('.criterion-number');
+        if (numCell) numCell.textContent = count;
+    });
+}
+
+// ==========================================
+// 5. МАТРИЦА КАЛЕНДАРНОГО ГРАФИКА (Шаг 7)
+// ==========================================
+function buildMatrix() {
+    const daysCount = parseInt(document.getElementById('total_days').value) || 8;
+    const matrixContainer = document.getElementById('calendar-grid');
+    const thead = document.getElementById('matrix-head');
+    const tbody = document.getElementById('matrix-body');
+    const totalsBlock = document.getElementById('matrix-totals');
+
+    if (!matrixContainer || !thead || !tbody || !totalsBlock) return;
+
+    matrixContainer.classList.remove('hidden');
+    totalsBlock.classList.remove('hidden');
+
+    let headHtml = `<tr class="bg-slate-100 text-slate-700 font-semibold border-b border-slate-200 text-xs">
+        <th class="py-3 px-4 text-left border-r border-slate-200 min-w-[250px]">Тема (из Учебно-тематического плана)</th>
+        <th class="py-3 px-2 border-r border-slate-200 w-16 text-center">План</th>`;
+    for (let i = 1; i <= daysCount; i++) {
+        headHtml += `<th class="py-3 px-1 w-12 text-center border-l border-slate-200">Д${i}</th>`;
+    }
+    headHtml += `</tr>`;
+    thead.innerHTML = headHtml;
+
+    tbody.innerHTML = '';
+    let step4TotalHours = 0;
+
+    document.querySelectorAll('#themes-body tr').forEach((themeRow, themeIndex) => {
+        const type = themeRow.querySelector('.row-type').value;
+        if (type !== 'theme') return;
+
+        const num = themeRow.querySelector('.row-number').textContent;
+        const name = themeRow.querySelector('.theme-name').value || 'Без названия';
+        const th = parseInt(themeRow.querySelector('.theory-input').value) || 0;
+        const pr = parseInt(themeRow.querySelector('.practice-input').value) || 0;
+        const totalThemeHours = th + pr;
+        step4TotalHours += totalThemeHours;
+
+        let rowHtml = `<tr class="hover:bg-slate-50/40 transition-colors">
+            <td class="py-2.5 px-4 border-r border-slate-200 text-left font-medium text-slate-700 text-xs truncate max-w-xs" title="${name}">${num}. ${name}</td>
+            <td class="py-2 px-2 border-r border-slate-200 text-center font-bold text-blue-600 theme-target-hours" data-target="${totalThemeHours}">${totalThemeHours}</td>`;
+
+        for (let i = 1; i <= daysCount; i++) {
+            rowHtml += `<td class="py-1 px-1 border-l border-slate-100">
+                <input type="number" name="matrix_hours[${themeIndex}][]" class="w-full bg-transparent border border-transparent hover:border-slate-200 rounded text-center text-sm py-1 outline-none focus:border-blue-500 focus:bg-white num-input matrix-input" value="0" oninput="checkMatrixSum()">
+            </td>`;
+        }
+        rowHtml += `</tr>`;
+        tbody.insertAdjacentHTML('beforeend', rowHtml);
+    });
+
+    document.getElementById('matrix-target').textContent = step4TotalHours;
+    checkMatrixSum();
+}
+
+function checkMatrixSum() {
+    let totalMatrixSum = 0;
+    const target = parseInt(document.getElementById('matrix-target').textContent) || 0;
+
+    document.querySelectorAll('#matrix-body tr').forEach(row => {
+        let rowSum = 0;
+        row.querySelectorAll('.matrix-input').forEach(input => {
+            rowSum += parseInt(input.value) || 0;
+        });
+        totalMatrixSum += rowSum;
+    });
+
+    const sumEl = document.getElementById('matrix-sum');
+    if (sumEl) {
+        sumEl.textContent = totalMatrixSum;
+        if (totalMatrixSum === target && target > 0) {
+            sumEl.className = 'text-green-600';
+        } else {
+            sumEl.className = 'text-red-600';
+        }
+    }
+}
+
+// ==========================================
+// Шаг 8. ТАБЛИЦА СОДЕРЖАНИЯ ПРОГРАММЫ (ИНТЕЛЛЕКТУАЛЬНАЯ ЛОГИКА)
+// ==========================================
+// Функция, которая строит Шаг 8 на основе данных из Шага 4
+function buildStep8Table() {
+    const tbody = document.getElementById('step8-tbody');
+    if (!tbody) return;
+
+    // Сохраняем текущие введенные значения, чтобы не потерять их при перестроении
+    const currentData = {};
+    tbody.querySelectorAll('.step8-row').forEach((row, index) => {
+        currentData[index] = {
+            theoryCheck: row.querySelector('.toggle-theory')?.checked || false,
+            practiceCheck: row.querySelector('.toggle-practice')?.checked || false,
+            theoryDesc: row.querySelector('.theory-desc')?.value || '',
+            theoryHours: row.querySelector('.theory-hours')?.value || '1',
+            practiceDesc: row.querySelector('.practice-desc')?.value || '',
+            practiceHours: row.querySelector('.practice-hours')?.value || '1'
+        };
+    });
+
+    tbody.innerHTML = ''; // Очищаем таблицу
+
+    const themeRows = document.querySelectorAll('#themes-body tr');
+    themeRows.forEach((themeRow, index) => {
+        const type = themeRow.querySelector('.row-type').value;
+        const num = themeRow.querySelector('.row-number').textContent;
+        const title = themeRow.querySelector('.theme-name').value || 'Без названия';
+        
+        const tr = document.createElement('tr');
+        tr.className = type === 'section' ? 'bg-blue-50/40 border-l-4 border-blue-500 step8-row transition-colors' : 'hover:bg-slate-50/50 transition-colors border-b border-slate-200 step8-row';
+        
+        // Восстанавливаем сохраненные данные, если они были
+        const saved = currentData[index] || {
+            theoryCheck: false, practiceCheck: false, theoryDesc: '', theoryHours: '1', practiceDesc: '', practiceHours: '1'
+        };
+
+        if (type === 'section') {
+            tr.innerHTML = `
+                <td class="p-4 align-top">
+                    <input type="hidden" class="row-type" value="section">
+                    <input type="hidden" class="row-title" value="${title}">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs font-bold text-slate-500">Раздел</span>
+                        <span class="text-xs font-bold text-slate-500 row-number">${num}</span>
+                        <span class="text-sm font-semibold text-slate-800">${title}</span>
+                    </div>
+                </td>
+                <td class="p-4 align-middle text-center w-28 bg-slate-50/30 border-r border-l border-slate-100">
+                    <div class="text-base font-bold text-slate-700 row-hours-display">0</div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-wider font-medium hours-label">всего в разделе</div>
+                </td>
+                <td class="p-4 align-middle text-center w-12"></td>
+            `;
+        } else {
+            tr.innerHTML = `
+                <td class="p-4 align-top">
+                    <input type="hidden" class="row-type" value="theme">
+                    <input type="hidden" class="row-title" value="${title}">
+                    <div class="flex items-center gap-3 mb-3">
+                        <span class="text-xs font-bold text-slate-500">Тема</span>
+                        <span class="text-xs font-bold text-slate-500 row-number">${num}</span>
+                        <span class="text-sm font-semibold text-slate-800">${title}</span>
+                    </div>
+
+                    <div class="theme-toggles flex gap-4 mb-3">
+                        <label class="flex items-center gap-1.5 text-xs cursor-pointer text-slate-600 font-medium hover:text-blue-600 transition-colors">
+                            <input type="checkbox" class="toggle-theory" onchange="recalculateStep8()" ${saved.theoryCheck ? 'checked' : ''}> + Добавить Теорию
+                        </label>
+                        <label class="flex items-center gap-1.5 text-xs cursor-pointer text-slate-600 font-medium hover:text-blue-600 transition-colors">
+                            <input type="checkbox" class="toggle-practice" onchange="recalculateStep8()" ${saved.practiceCheck ? 'checked' : ''}> + Добавить Практику
+                        </label>
+                    </div>
+
+                    <div class="theme-contents space-y-3">
+                        <div class="theory-block ${saved.theoryCheck ? '' : 'hidden'} border-l-2 border-amber-400 pl-3 space-y-1">
+                            <span class="text-[10px] font-bold text-amber-600 uppercase tracking-wider">Теоретическое занятие</span>
+                            <div class="flex gap-3 items-start">
+                                <textarea rows="2" class="flex-1 border border-slate-200 rounded-lg px-2 py-1 text-xs outline-none focus:border-blue-400 theory-desc" oninput="recalculateStep8()" placeholder="Краткое теоретическое содержание темы...">${saved.theoryDesc}</textarea>
+                                <div class="w-20 text-center">
+                                    <input type="number" min="0" value="${saved.theoryHours}" class="w-full border border-slate-300 rounded-lg p-1 text-center text-xs outline-none num-input theory-hours" oninput="recalculateStep8()">
+                                    <span class="text-[10px] text-slate-400">ч. теории</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="practice-block ${saved.practiceCheck ? '' : 'hidden'} border-l-2 border-emerald-400 pl-3 space-y-1">
+                            <span class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Практическое занятие</span>
+                            <div class="flex gap-3 items-start">
+                                <textarea rows="2" class="flex-1 border border-slate-200 rounded-lg px-2 py-1 text-xs outline-none focus:border-blue-400 practice-desc" oninput="recalculateStep8()" placeholder="Краткое практическое содержание темы...">${saved.practiceDesc}</textarea>
+                                <div class="w-20 text-center">
+                                    <input type="number" min="0" value="${saved.practiceHours}" class="w-full border border-slate-300 rounded-lg p-1 text-center text-xs outline-none num-input practice-hours" oninput="recalculateStep8()">
+                                    <span class="text-[10px] text-slate-400">ч. практики</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </td>
+                <td class="p-4 align-middle text-center w-28 bg-slate-50/30 border-r border-l border-slate-100">
+                    <div class="text-base font-bold text-slate-700 row-hours-display">0</div>
+                    <div class="text-[10px] text-slate-400 uppercase tracking-wider font-medium hours-label">всего в теме</div>
+                </td>
+                <td class="p-4 align-middle text-center w-12"></td>
+            `;
+        }
+        tbody.appendChild(tr);
+    });
+
+    recalculateStep8(); // Пересчитываем итоги
+}
+
+function recalculateStep8() {
+    const tbody = document.getElementById('step8-tbody');
+    if (!tbody) return;
+
+    let dataStructure = [];
+    let currentSectionObj = null;
+
+    const rows = tbody.querySelectorAll('.step8-row');
+    rows.forEach(row => {
+        const typeEl = row.querySelector('.row-type');
+        const numCell = row.querySelector('.row-number');
+        const titleInput = row.querySelector('.row-title');
+        
+        if (!typeEl || !titleInput) return;
+        
+        const type = typeEl.value;
+        const title = titleInput.value.trim() || 'Без названия';
+        const numStr = numCell ? numCell.textContent : '';
+        
+        const theoryBlock = row.querySelector('.theory-block');
+        const practiceBlock = row.querySelector('.practice-block');
+        const hoursDisplay = row.querySelector('.row-hours-display');
+
+        if (type === 'section') {
+            currentSectionObj = {
+                type: 'section',
+                num: numStr,
+                title: title,
+                hours: 0,
+                display: hoursDisplay
+            };
+            dataStructure.push(currentSectionObj);
+        } else {
+            const toggleTheoryEl = row.querySelector('.toggle-theory');
+            const togglePracticeEl = row.querySelector('.toggle-practice');
+            const theoryHoursEl = row.querySelector('.theory-hours');
+            const theoryDescEl = row.querySelector('.theory-desc');
+            const practiceHoursEl = row.querySelector('.practice-hours');
+            const practiceDescEl = row.querySelector('.practice-desc');
+
+            const theoryCheck = toggleTheoryEl ? toggleTheoryEl.checked : false;
+            const practiceCheck = togglePracticeEl ? togglePracticeEl.checked : false;
+            
+            let thHours = 0, thDesc = '';
+            if (theoryCheck && theoryBlock) {
+                theoryBlock.classList.remove('hidden');
+                thHours = theoryHoursEl ? (parseInt(theoryHoursEl.value) || 0) : 0;
+                thDesc = theoryDescEl ? (theoryDescEl.value.trim() || 'Без описания') : 'Без описания';
+            } else if (theoryBlock) {
+                theoryBlock.classList.add('hidden');
+            }
+
+            let prHours = 0, prDesc = '';
+            if (practiceCheck && practiceBlock) {
+                practiceBlock.classList.remove('hidden');
+                prHours = practiceHoursEl ? (parseInt(practiceHoursEl.value) || 0) : 0;
+                prDesc = practiceDescEl ? (practiceDescEl.value.trim() || 'Без описания') : 'Без описания';
+            } else if (practiceBlock) {
+                practiceBlock.classList.add('hidden');
+            }
+
+            const themeTotalHours = thHours + prHours;
+            if (hoursDisplay) hoursDisplay.textContent = themeTotalHours;
+
+            if (currentSectionObj) {
+                currentSectionObj.hours += themeTotalHours;
+            }
+
+            dataStructure.push({
+                type: 'theme',
+                num: numStr,
+                title: title,
+                hours: themeTotalHours,
+                theory: theoryCheck ? { desc: thDesc, hours: thHours } : null,
+                practice: practiceCheck ? { desc: prDesc, hours: prHours } : null
+            });
+        }
+    });
+
+    let hiddenContainer = document.getElementById('step8-hidden-container');
+    if (!hiddenContainer) {
+        hiddenContainer = document.createElement('div');
+        hiddenContainer.id = 'step8-hidden-container';
+        hiddenContainer.className = 'hidden';
+        if (tbody.parentElement) {
+            tbody.parentElement.appendChild(hiddenContainer);
+        }
+    }
+    hiddenContainer.innerHTML = '';
+
+    function createHiddenPair(name, hours) {
+        const nameInp = document.createElement('input');
+        nameInp.type = 'hidden';
+        nameInp.name = 'content_name[]';
+        nameInp.value = name;
+        
+        const hoursInp = document.createElement('input');
+        hoursInp.type = 'hidden';
+        hoursInp.name = 'content_hours[]';
+        hoursInp.value = hours;
+        
+        hiddenContainer.appendChild(nameInp);
+        hiddenContainer.appendChild(hoursInp);
+    }
+
+    let globalTotalHours = 0;
+
+    dataStructure.forEach(item => {
+        if (item.type === 'section') {
+            if (item.display) item.display.textContent = item.hours;
+            createHiddenPair(`Раздел ${item.num}. ${item.title}`, item.hours);
+        } else {
+            createHiddenPair(`Тема ${item.num}. ${item.title}`, item.hours);
+            globalTotalHours += item.hours;
+
+            if (item.theory) {
+                createHiddenPair(`Теоретическое занятие ${item.num}. ${item.theory.desc}`, item.theory.hours);
+            }
+            if (item.practice) {
+                createHiddenPair(`Практическое занятие ${item.num}. ${item.practice.desc}`, item.practice.hours);
+            }
+        }
+    });
+
+    const totalEl = document.getElementById('step8-total');
+    if (totalEl) totalEl.textContent = globalTotalHours;
+}
+// ==========================================
+// 6. СБОР ДАННЫХ В JSON И ОТПРАВКА НА БЭКЕНД
+// ==========================================
+document.addEventListener('DOMContentLoaded', () => {
+    const submitBtn = document.getElementById('btn-submit-program');
+    
+    if (submitBtn) {
+        submitBtn.addEventListener('click', async function(e) {
+            e.preventDefault(); // Полностью отменяем стандартную отправку HTML-формы
+
+            // 1. ВАЛИДАЦИЯ ЧАСОВ (Как в ТЗ)
+            const targetHoursInput = document.getElementById('total_hours');
+            const targetHours = targetHoursInput ? (parseInt(targetHoursInput.value) || 0) : 0;
+            
+            const step4Sum = parseInt(document.getElementById('total-sum')?.textContent) || 0;
+            const step7Sum = parseInt(document.getElementById('matrix-sum')?.textContent) || 0;
+            const step8Sum = parseInt(document.getElementById('step8-total')?.textContent) || 0;
+
+            let errors = [];
+
+            if (targetHours !== step4Sum) {
+                errors.push(`• Шаг 4: Распределено ${step4Sum} ч., а в общем объеме программы указано ${targetHours} ч.`);
+            }
+            
+            const isMatrixBuilt = document.getElementById('matrix-body')?.children.length > 0;
+            if (isMatrixBuilt && step4Sum !== step7Sum) {
+                errors.push(`• Шаг 7: В календаре раскидано ${step7Sum} ч., а по тематическому плану должно быть ${step4Sum} ч.`);
+            }
+
+            if (step4Sum !== step8Sum) {
+                errors.push(`• Шаг 8: В содержании расписано ${step8Sum} ч., а по тематическому плану должно быть ${step4Sum} ч.`);
+            }
+
+            if (errors.length > 0) {
+                alert("⚠️ ОШИБКА В БАЛАНСЕ ЧАСОВ:\n\n" + errors.join("\n") + "\n\nПожалуйста, исправьте распределение часов.");
+                return; // Останавливаем отправку
+            }
+
+            // 2. СБОР ИДЕАЛЬНОЙ СТРУКТУРЫ JSON ПО ВСЕМ 8 ШАГАМ
+            const programData = {
+                // Шаг 1: Титульный лист
+                protocol_number: document.querySelector('[name="protocol_number"]')?.value || "",
+                protocol_date: document.querySelector('[name="protocol_date"]')?.value || "",
+                director_name: document.querySelector('[name="director_name"]')?.value || "А.А. Шестаков",
+                order_text: document.querySelector('[name="order_text"]')?.value || "",
+                program_name: document.querySelector('[name="program_name"]')?.value || "",
+                direction: document.querySelector('[name="direction"]')?.value || "Техническая",
+                age_category: document.querySelector('[name="age_category"]')?.value || "", // Передает ID
+                total_hours: targetHours,
+                education_form: document.querySelector('[name="education_form"]')?.value || "Очная",
+                year: document.querySelector('[name="year"]')?.value || "2026",
+                developers: document.querySelector('[name="developers"]')?.value || "",
+
+                // Шаг 2: Характеристика
+                relevance: document.querySelector('[name="relevance"]')?.value || "",
+                target_audience: document.querySelector('[name="target_audience"]')?.value || "",
+                program_purpose: document.querySelector('[name="program_purpose"]')?.value || "",
+                
+                // Динамические списки (массивы строк)
+                normative_docs: Array.from(document.querySelectorAll('[name="normative_docs[]"]:checked')).map(el => el.value),
+                tasks: Array.from(document.querySelectorAll('[name="tasks[]"]')).map(el => el.value.trim()).filter(Boolean),
+                results_subject: Array.from(document.querySelectorAll('[name="results_subject[]"]')).map(el => el.value.trim()).filter(Boolean),
+                knowledge_results: Array.from(document.querySelectorAll('[name="knowledge_results[]"]')).map(el => el.value.trim()).filter(Boolean),
+                skill_results: Array.from(document.querySelectorAll('[name="skill_results[]"]')).map(el => el.value.trim()).filter(Boolean),
+                
+                // Шаг 4: Тематический план (Массив объектов)
+                themes: Array.from(document.querySelectorAll('#themes-body tr')).map(row => {
+                    return {
+                        type: row.querySelector('.row-type').value,
+                        num: row.querySelector('.row-number').textContent,
+                        title: row.querySelector('.theme-name').value.trim() || "Без названия",
+                        theory_hours: parseInt(row.querySelector('.theory-input').value) || 0,
+                        practice_hours: parseInt(row.querySelector('.practice-input').value) || 0,
+                        attestation_form: row.querySelector('.theme-assessment').value.trim() || null
+                    };
+                }),
+
+                // Шаг 5: Организационные условия
+                classroom_equipment: Array.from(document.querySelectorAll('[name="classroom_equipment[]"]')).map(el => el.value.trim()).filter(Boolean),
+                furniture_items: Array.from(document.querySelectorAll('[name="furniture_items[]"]')).map(el => el.value.trim()).filter(Boolean),
+                equipment_items: Array.from(document.querySelectorAll('[name="equipment_items[]"]')).map(el => el.value.trim()).filter(Boolean),
+
+                // Шаг 6: Критерии оценки (Массив объектов)
+                criteria: Array.from(document.querySelectorAll('#criteria-body tr')).map(row => {
+                    return {
+                        title: row.querySelector('.criterion-name').value.trim() || "Без названия",
+                        desc: row.querySelector('.criterion-desc').value.trim() || "Без описания"
+                    };
+                }),
+
+                // Шаг 7: Календарная матрица (Сложный объект: индекс_темы -> массив часов по дням)
+                calendar_matrix: {},
+
+                // Шаг 8: Детальное содержание программы
+                contents: []
+            };
+
+            // Собираем матрицу (Шаг 7)
+            document.querySelectorAll('#matrix-body tr').forEach((row, themeIndex) => {
+                const dayHours = Array.from(row.querySelectorAll('.matrix-input')).map(input => parseInt(input.value) || 0);
+                programData.calendar_matrix[themeIndex] = dayHours;
+            });
+
+            // Собираем интеллектуальное содержание (Шаг 8)
+            document.querySelectorAll('#step8-tbody tr').forEach(row => {
+                const type = row.querySelector('.row-type')?.value;
+                const num = row.querySelector('.row-number')?.textContent || "";
+                const title = row.querySelector('.row-title')?.value || "";
+
+                if (type === 'section') {
+                    programData.contents.push({
+                        type: 'section',
+                        num: num,
+                        title: title,
+                        theory_desc: null,
+                        practice_desc: null
+                    });
+                } else if (type === 'theme') {
+                    const toggleTheory = row.querySelector('.toggle-theory')?.checked;
+                    const togglePractice = row.querySelector('.toggle-practice')?.checked;
+
+                    programData.contents.push({
+                        type: 'theme',
+                        num: num,
+                        title: title,
+                        theory_desc: toggleTheory ? row.querySelector('.theory-desc')?.value.trim() : null,
+                        practice_desc: togglePractice ? row.querySelector('.practice-desc')?.value.trim() : null
+                    });
+                }
+            });
+
+            // 3. ОТПРАВКА НА СЕРВЕР ЧЕРЕЗ FETCH API
+            try {
+                submitBtn.disabled = true;
+                submitBtn.textContent = "⌛ Сохранение и генерация...";
+
+                // Отправляем данные на эндпоинт создания программы
+                const response = await fetch('/api/programs/save', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(programData)
+                });
+
+                const result = await response.json();
+
+                if (response.ok && result.status === 'success') {
+                    alert('🎉 Программа успешно сохранена в базу данных!');
+                    // Если бэкенд возвращает ID созданной программы, можем сразу отправить пользователя на скачивание DOCX
+                    if (result.program_id) {
+                        window.location.href = `/api/programs/download/${result.program_id}`;
+                    } else {
+                        window.location.href = '/'; // На главную
+                    }
+                } else {
+                    alert('❌ Ошибка бэкенда: ' + (result.detail || 'Не удалось сохранить программу.'));
+                }
+            } catch (err) {
+                console.error(err);
+                alert('Критическая ошибка сети при отправке данных на бэкенд.');
+            } finally {
+                submitBtn.disabled = false;
+                submitBtn.textContent = "Сохранить и сгенерировать документ";
+            }
+        });
+    }
+});
+</script>
+{% endblock %}

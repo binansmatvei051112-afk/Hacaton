@@ -1,0 +1,12 @@
+fastapi[standard]
+uvicorn[standard]
+python-docx
+jinja2
+python-multipart
+mysql-connector-python
+passlib[bcrypt]
+python-jose[cryptography]
+python-dotenv
+httpx
+pydantic
+pydantic-settings

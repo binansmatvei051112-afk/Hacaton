@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+
+{% block title %}Мои программы | HackDoc{% endblock %}
+
+{% block content %}
+<div class="flex flex-col md:flex-row md:items-center justify-between mb-10">
+    <div>
+        <h1 class="text-3xl font-extrabold text-slate-900">Ваши программы</h1>
+        <p class="text-slate-500 mt-2">Управляйте учебными планами и генерируйте документы в один клик.</p>
+    </div>
+    <a href="/editor" class="mt-6 md:mt-0 inline-flex items-center bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-6 rounded-lg shadow-md hover:shadow-lg transition-all transform hover:-translate-y-1">
+        <i class="fas fa-plus mr-2"></i> Создать программу
+    </a>
+</div>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+    {% for program in programs %}
+    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden hover:shadow-md transition-shadow">
+        <div class="p-6">
+            <div class="flex justify-between items-start mb-4">
+                <div class="bg-blue-50 text-blue-700 text-xs font-bold px-2 py-1 rounded uppercase">
+                    {{ program.academic_year or '2025-2026' }}
+                </div>
+                <span class="text-slate-400 text-xs">{{ program.created_at }}</span>
+            </div>
+            <h3 class="text-xl font-bold text-slate-800 mb-2 truncate" title="{{ program.title }}">
+                {{ program.title }}
+            </h3>
+            <p class="text-slate-600 text-sm mb-4 truncate">
+                 {{ program.organization or 'Не указана' }}
+            </p>
+            
+            <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100">
+                <a href="/api/programs/download/{{ program.id }}" class="flex-1 inline-flex justify-center items-center bg-emerald-500 hover:bg-emerald-600 text-white text-sm font-medium py-2 px-3 rounded transition shadow-sm">
+                    Скачать Word
+                </a>
+                <button onclick="confirmDelete('{{ program.id }}')" class="inline-flex items-center justify-center bg-white border border-red-200 text-red-500 hover:bg-red-50 px-3 py-2 rounded transition">
+                    Удалить
+                </button>
+            </div>
+        </div>
+    </div>
+    {% else %}
+    <div class="col-span-full py-20 text-center">
+        <h3 class="text-lg font-medium text-slate-900">Программ пока нет</h3>
+        <p class="text-slate-500">Нажмите «Создать новую», чтобы начать.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    function confirmDelete(id) {
+        if (confirm('Удалить эту программу?')) {
+            window.location.href = `/api/programs/delete/${id}`;
+        }
+    }
+</script>
+{% endblock %}
